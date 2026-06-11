@@ -13,6 +13,10 @@
             <input name="nama" type="text" placeholder="Masukkan nama">
         </div>
         <div>
+            <label>Npm</label> <br>
+            <input name="npm" type="text" placeholder="Masukkan Npm">
+        </div>
+        <div>
             <label>Alamat</label> <br>
             <input name="alamat" type="text" placeholder="Masukkan alamat">
         </div>
@@ -23,11 +27,15 @@
 
     <?php
     $nama = @$_GET['nama'];
+    $npm = @$_GET['npm'];
     $alamat = @$_GET['alamat'];
 
     // variabel nama dan alamat muncul disini
     if ($nama) {
         echo "<strong>Nama:</strong> {$nama} <br>";
+    }
+    if ($npm) {
+        echo "<strong>Npm:</strong> {$npm} <br>";
     }
     if ($alamat) {
         echo "<strong>Alamat:</strong> {$alamat} <br>";
