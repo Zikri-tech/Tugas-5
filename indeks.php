@@ -21,7 +21,6 @@
         }
         
         form div {
-            /* Mempertahankan desain awal */
             margin-bottom: 12px;
         }
         
@@ -36,7 +35,7 @@
             cursor: pointer;
         }
         
-        /* Membuat teks menjadi bold */
+        /* Membuat teks menjadi semi bold */
         .output-center strong {
             font-weight: bold;
         }
@@ -67,7 +66,11 @@
             $nama = @$_GET['nama'];
             $npm = @$_GET['npm'];
             $alamat = @$_GET['alamat'];
+
+            // Cek apakah ada data yang terisi
+            $adaData = ($nama) || ($npm) || ($alamat);
             
+            if ($adaData) {
                 if ($nama) {
                     echo "<strong>Nama:</strong> {$nama} <br>";
                 }
@@ -77,6 +80,10 @@
                 if ($alamat) {
                     echo "<strong>Alamat:</strong> {$alamat} <br>";
                 }
+            } else {
+                // Ketika tidak ada data yang diisi 
+                echo "<em>Data masih kosong</em>";
+            }
             ?>
         </div>
     </div>
